@@ -1,0 +1,403 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffcc00 100%);
+  min-height: 100vh;
+}
+
+/* 整体布局优化 */
+.ant-layout {
+  min-height: 100vh;
+  background: transparent;
+}
+
+/* 顶部导航栏美化 - 橙色主题 */
+.ant-layout-header {
+  background: linear-gradient(90deg, #d35400 0%, #e67e22 100%) !important;
+  box-shadow: 0 4px 20px rgba(230, 126, 34, 0.4);
+  position: relative;
+  z-index: 100;
+}
+
+.ant-layout-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff6b35, #f7931e, #ffcc00);
+}
+
+.logo {
+  float: left;
+  width: 200px;
+  height: 64px;
+  margin: 0;
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 64px;
+  text-align: left;
+  background: linear-gradient(90deg, #fff, #ffeaa7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 2px;
+}
+
+/* 侧边栏美化 - 暖色调 */
+.ant-layout-sider {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 4px 0 20px rgba(230, 126, 34, 0.15);
+}
+
+.ant-menu {
+  background: transparent !important;
+  border-right: none !important;
+}
+
+.ant-menu-item {
+  margin: 8px 16px !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+  color: #666 !important;
+}
+
+.ant-menu-item:hover {
+  background: linear-gradient(135deg, #ff6b3520, #f7931e20) !important;
+  transform: translateX(5px);
+  color: #e67e22 !important;
+}
+
+.ant-menu-item-selected {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%) !important;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+}
+
+.ant-menu-item-selected a {
+  color: #fff !important;
+}
+
+/* 内容区域美化 */
+.ant-layout-content {
+  margin: 24px;
+  padding: 0;
+  background: transparent;
+  min-height: 280px;
+}
+
+/* 卡片美化 - 暖白色 */
+.ant-card {
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(230, 126, 34, 0.15) !important;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(230, 126, 34, 0.25) !important;
+}
+
+.ant-card-head {
+  border-bottom: 2px solid #ffeaa7 !important;
+  padding: 20px 24px !important;
+}
+
+.ant-card-head-title {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  background: linear-gradient(90deg, #e67e22, #ff6b35);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 统计卡片特殊样式 - 橙色渐变 */
+.stat-card {
+  text-align: center;
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%) !important;
+  color: white !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+}
+
+.stat-card .ant-statistic-title {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9) !important;
+  margin-bottom: 8px;
+}
+
+.stat-card .ant-statistic-content {
+  font-size: 32px;
+  font-weight: bold;
+  color: white !important;
+}
+
+.stat-card .ant-statistic-content-prefix,
+.stat-card .ant-statistic-content-suffix {
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-size: 18px;
+}
+
+.stat-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+/* 图表容器 */
+.chart-container {
+  margin-top: 24px;
+}
+
+/* 表格工具栏 */
+.table-toolbar {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.table-toolbar h3 {
+  font-size: 20px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #e67e22, #ff6b35);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+/* 搜索表单美化 - 暖色调 */
+.search-form {
+  margin-bottom: 20px;
+  padding: 24px;
+  background: linear-gradient(135deg, #fff9f0 0%, #ffeaa7 100%);
+  border-radius: 12px;
+  border: none;
+}
+
+/* 按钮美化 - 橙色主题 */
+.ant-btn {
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+}
+
+.ant-btn-primary {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4) !important;
+}
+
+.ant-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6) !important;
+}
+
+/* 表格美化 - 暖色调 */
+.ant-table {
+  background: transparent !important;
+}
+
+.ant-table-thead > tr > th {
+  background: linear-gradient(135deg, #fff9f0 0%, #ffeaa7 100%) !important;
+  font-weight: 600 !important;
+  color: #d35400 !important;
+  border-bottom: 2px solid #ffeaa7 !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: linear-gradient(135deg, #ff6b3508, #f7931e08) !important;
+}
+
+/* 状态标签样式 - 暖色调 */
+.status-tag-idle {
+  background: linear-gradient(135deg, #27ae60, #2ecc71) !important;
+  color: white !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  border-radius: 20px !important;
+  font-weight: 500;
+}
+
+.status-tag-in_use {
+  background: linear-gradient(135deg, #e67e22, #ff6b35) !important;
+  color: white !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  border-radius: 20px !important;
+  font-weight: 500;
+}
+
+.status-tag-repair {
+  background: linear-gradient(135deg, #f39c12, #f1c40f) !important;
+  color: white !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  border-radius: 20px !important;
+  font-weight: 500;
+}
+
+.status-tag-scrapped {
+  background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+  color: white !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  border-radius: 20px !important;
+  font-weight: 500;
+}
+
+/* 输入框美化 - 橙色边框 */
+.ant-input,
+.ant-input-number,
+.ant-picker,
+.ant-select-selector {
+  border-radius: 8px !important;
+  border: 2px solid #ffeaa7 !important;
+  transition: all 0.3s ease !important;
+}
+
+.ant-input:hover,
+.ant-input-number:hover,
+.ant-picker:hover,
+.ant-select-selector:hover {
+  border-color: #f7931e !important;
+}
+
+.ant-input:focus,
+.ant-input-number:focus,
+.ant-picker:focus,
+.ant-select-focused .ant-select-selector {
+  border-color: #ff6b35 !important;
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2) !important;
+}
+
+/* 模态框美化 - 橙色主题 */
+.ant-modal-content {
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.ant-modal-header {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%) !important;
+  padding: 20px 24px !important;
+}
+
+.ant-modal-title {
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.ant-modal-close {
+  color: white !important;
+}
+
+/* 分页器美化 - 橙色 */
+.ant-pagination-item-active {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%) !important;
+  border: none !important;
+}
+
+.ant-pagination-item-active a {
+  color: white !important;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ant-card {
+  animation: fadeIn 0.5s ease;
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+  .ant-layout-content {
+    margin: 12px;
+  }
+  
+  .logo {
+    font-size: 16px;
+    width: 150px;
+  }
+  
+  .stat-card .ant-statistic-content {
+    font-size: 24px;
+  }
+}
+
+/* 状态概览卡片 */
+.status-overview-card {
+  transition: all 0.3s ease;
+}
+
+.status-overview-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* 分割线美化 */
+.ant-divider-horizontal {
+  border-top: 2px solid #ffeaa7;
+}
+
+.ant-divider-inner-text {
+  color: #e67e22;
+  font-weight: 600;
+}
+
+/* 标签页美化 */
+.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #ff6b35 !important;
+  font-weight: 600;
+}
+
+.ant-tabs-ink-bar {
+  background: linear-gradient(90deg, #ff6b35, #f7931e) !important;
+}
+
+/* 消息提示美化 */
+.ant-message-success .anticon {
+  color: #27ae60;
+}
+
+.ant-message-error .anticon {
+  color: #e74c3c;
+}
+
+.ant-message-warning .anticon {
+  color: #f39c12;
+}
